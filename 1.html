@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZeinPredict - AI Academic Prediction</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="animations">
+    .hover-lift {
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.3);
+    }
+    .dark-gradient-bg {
+      background: radial-gradient(circle at top right, #1e1b4b, #0f172a, #020617);
+    }
+    .glow-purple {
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head>
+<body class="dark-gradient-bg text-slate-100 min-h-screen">
+<!-- BEGIN: Navigation -->
+<nav class="sticky top-0 z-50 bg-slate-950/50 backdrop-blur-md border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-white">ZeinPredict</span>
+</div>
+<div class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+<a class="hover:text-blue-600 transition-colors" href="#">Fitur</a>
+<a class="hover:text-blue-600 transition-colors" href="#">Program Studi</a>
+<a class="hover:text-blue-600 transition-colors" href="#">Cara Kerja</a>
+</div>
+<div>
+<button class="mr-4 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button><button class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition-colors">Login Admin</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- END: Navigation -->
+<!-- BEGIN: Hero Section -->
+<header class="relative overflow-hidden pt-16 pb-24 lg:pt-32 lg:pb-40">
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-100 rounded-full blur-3xl opacity-50"></div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase">
+<span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+  AI-Powered Platform
+</div>
+<h1 class="text-6xl lg:text-8xl font-black text-white mb-6 tracking-tight">
+<span class="gradient-text">ZeinPredict</span>
+</h1>
+<p class="text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+  Optimalkan masa depan pendidikan Anda dengan platform cerdas berbasis AI untuk memprediksi keberhasilan akademik mahasiswa.
+</p>
+<!-- Search Container -->
+<div class="max-w-xl mx-auto" data-purpose="search-box">
+<form class="flex flex-col sm:flex-row gap-3 p-2 bg-slate-900/80 rounded-2xl border border-white/10 shadow-2xl backdrop-blur-sm">
+<div class="flex-grow flex items-center px-4 py-2">
+<span class="material-symbols-outlined text-slate-500 mr-3">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-white placeholder-slate-500 font-medium" placeholder="Masukkan NIM Anda..." type="text"/>
+</div>
+<button class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/20" type="submit">
+      Cari
+    </button>
+</form>
+<p class="mt-4 text-sm text-slate-500">Contoh NIM: 12345678</p>
+</div></div>
+</header>
+<!-- END: Hero Section -->
+<!-- BEGIN: Stats Section -->
+<section class="pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover-lift glass-card border-white/5">
+<div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-4 text-blue-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-extrabold text-white">100+</div>
+<div class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Mahasiswa</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover-lift glass-card border-white/5">
+<div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-4 text-purple-400">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-extrabold text-white">4</div>
+<div class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Program Studi</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover-lift glass-card border-white/5">
+<div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-4 text-indigo-400">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-extrabold text-white">6</div>
+<div class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Jumlah Semester</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover-lift glass-card border-white/5">
+<div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-4 text-emerald-400">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-extrabold text-white">100%</div>
+<div class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Akurasi Prediksi</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Stats Section -->
+<!-- BEGIN: Features Section -->
+<section class="py-24 bg-slate-950/30">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl lg:text-4xl font-bold text-white">Fitur Unggulan</h2>
+<div class="w-20 h-1.5 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Feature 1 -->
+<div class="p-6 rounded-2xl transition-colors border border-transparent hover:border-slate-100 glass-card">
+<div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-white">Prediksi Berbasis AI</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Menggunakan algoritma machine learning untuk memproyeksikan performa akademik masa depan dengan akurasi tinggi.</p>
+</div>
+<!-- Feature 2 -->
+<div class="p-6 rounded-2xl transition-colors border border-transparent hover:border-slate-100 glass-card">
+<div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 text-purple-600">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-white">Visualisasi Tren IPK</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Grafik interaktif yang memudahkan pemantauan perkembangan indeks prestasi dari semester ke semester.</p>
+</div>
+<!-- Feature 3 -->
+<div class="p-6 rounded-2xl transition-colors border border-transparent hover:border-slate-100 glass-card">
+<div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-white">Prediksi Per Matakuliah</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Detail estimasi nilai untuk setiap mata kuliah berdasarkan pola belajar dan data historis.</p>
+</div>
+<!-- Feature 4 -->
+<div class="p-6 rounded-2xl transition-colors border border-transparent hover:border-slate-100 glass-card">
+<div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 text-emerald-600">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-xl font-bold mb-3 text-white">Simulasi Beban SKS</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Bantu mahasiswa merencanakan pengambilan kredit semester yang optimal untuk kelulusan tepat waktu.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Features Section -->
+<!-- BEGIN: Programs Section -->
+<section class="py-24 bg-transparent">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl lg:text-4xl font-bold text-white">Program Studi Terintegrasi</h2>
+<p class="mt-4 text-slate-600">Pilih program studi Anda untuk mulai menganalisis performa akademik.</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Program 1 -->
+<div class="group relative glass-card p-1 rounded-3xl shadow-md hover:shadow-purple-500/10 transition-all overflow-hidden">
+<div class="aspect-video bg-blue-600 rounded-2xl mb-4 overflow-hidden relative">
+<img alt="IT" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjJTSisKrgbIccwJ8kpIZ-fHdlWXBoEKd2_nkQ7Fv9eTZCoOjYS-1Ia4qFkgwM6CvwQ_mfE1dHSyfTWAHUlP5_eF8MCvscvPAev-bAahxCiQOBHytXDAeEEr94_A2lJVTZLdOJsl3UJHiErs5iEUCoMW3pK1r13CKUfDqFGm8fCaqc7Ck3BjrTPPVddmep6RJFRaD06X5YGACjs-UpHYdZM4ETP_pflCHGB1kPgPTn67vpXRQOkg2Tt6qqliQXCDJsRAD7OZ8us0s"/>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<div class="px-5 pb-6">
+<h4 class="text-lg font-bold text-white">Teknologi Informasi</h4>
+<p class="text-xs text-slate-500 mt-1">Sains &amp; Rekayasa Perangkat Lunak</p>
+</div>
+</div>
+<!-- Program 2 -->
+<div class="group relative glass-card p-1 rounded-3xl shadow-md hover:shadow-purple-500/10 transition-all overflow-hidden">
+<div class="aspect-video bg-indigo-600 rounded-2xl mb-4 overflow-hidden relative">
+<img alt="Accounting" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhgzsG0L_YJgQs2a53wxnPChPqtaxAoPalDqSI2Ztr63Fxfpz2Kv64ItZ1yKYI9jFgRUGtBEHd2dDTMGJ5GTHwJTyNZ0_UhF93y-K59rlZX7KIQGg4tgVTS9r88bZ45PHeyhNuzb4_bHA29IfEwUMGgHa3F2ATCOjEdKy7qHHkTX0DDFzkqbQS_-VDdWXF_1wEIYwb8ryRvrJuDz7QIGwKq5pjN1SQ7fdhN0W3vlMZTyvEYVM1VK_QV0kzmnvkpnxNfnBKjmiYFVk"/>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<div class="px-5 pb-6">
+<h4 class="text-lg font-bold text-white">Akuntansi</h4>
+<p class="text-xs text-slate-500 mt-1">Ekonomi &amp; Keuangan</p>
+</div>
+</div>
+<!-- Program 3 -->
+<div class="group relative glass-card p-1 rounded-3xl shadow-md hover:shadow-purple-500/10 transition-all overflow-hidden">
+<div class="aspect-video bg-emerald-600 rounded-2xl mb-4 overflow-hidden relative">
+<img alt="Admin" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtx6dGKGD1nJWquh79OLS4YnfNzDNKYeVYIQxtIRM28AvW8rdkPDaul3NnHbimw8hekO_h2XqNCR5uCxw1IOMi9CF1WUkkY7pw8-HBmwokhNXj0l70dy1DLJnk0QR565Y56DUlcozWsVwnaOqbBm8_T99g-yvsSzqGqpzU6n78S6zxKRvEVq5os1IknO3i6MQZRREdgj16jF0VXhVzvVpYyHS24FhWbRkd3377ERXDDPHxFqJp06zyZ8DiXHJLsH7HymWxlFugu-w"/>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<div class="px-5 pb-6">
+<h4 class="text-lg font-bold text-white">Administrasi Perkantoran</h4>
+<p class="text-xs text-slate-500 mt-1">Manajemen &amp; Bisnis</p>
+</div>
+</div>
+<!-- Program 4 -->
+<div class="group relative glass-card p-1 rounded-3xl shadow-md hover:shadow-purple-500/10 transition-all overflow-hidden">
+<div class="aspect-video bg-slate-800 rounded-2xl mb-4 overflow-hidden relative">
+<img alt="Mechanical" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0Y4B8mK5Mp-T4RIu4wVhxpl_9MNleKPhJPjDRheaeCIsMkTaAFtXy5ToYBQ_lNAEKQxwTNq_y2qQMXFFnJJpfVAgWEMgVkxggce8oHz6INTHr2h8b8HQYieXMSkgd5UklWEXrY2cNb-OJxPZ3o6yW8GH3uu1APiQFsvvEKJnUk-RCZPJm-HtWDHv3J8SGh6QNcDpMv5-zwn0IWZR-qxXvIWrJWST020ZOWXUbSnc2QatYiXu_B_3wXxEtQhZRCDyqBm2p0086gaw"/>
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<div class="px-5 pb-6">
+<h4 class="text-lg font-bold text-white">Teknik Mesin</h4>
+<p class="text-xs text-slate-500 mt-1">Manufaktur &amp; Energi</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Programs Section -->
+<!-- BEGIN: How It Works -->
+<section class="py-24 bg-slate-950 border-y border-white/5 text-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h2 class="text-3xl lg:text-4xl font-bold">Cara Kerja</h2>
+<p class="mt-4 text-blue-300">Hanya dalam beberapa langkah sederhana untuk mendapatkan hasil prediksi Anda.</p>
+</div>
+<div class="relative">
+<!-- Connecting Line -->
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-blue-800 -translate-y-1/2 z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+<!-- Step 1 -->
+<div class="text-center group">
+<div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-blue-900 shadow-xl group-hover:scale-110 transition-transform">
+<span class="text-2xl font-bold">1</span>
+</div>
+<h4 class="text-xl font-bold mb-2">Masukkan NIM</h4>
+<p class="text-blue-200 text-sm">Gunakan identitas resmi Anda untuk mengakses basis data.</p>
+</div>
+<!-- Step 2 -->
+<div class="text-center group">
+<div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-blue-900 shadow-xl group-hover:scale-110 transition-transform">
+<span class="text-2xl font-bold">2</span>
+</div>
+<h4 class="text-xl font-bold mb-2">Analisis Database</h4>
+<p class="text-blue-200 text-sm">Sistem kami menyinkronkan data historis nilai Anda.</p>
+</div>
+<!-- Step 3 -->
+<div class="text-center group">
+<div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-blue-900 shadow-xl group-hover:scale-110 transition-transform">
+<span class="text-2xl font-bold">3</span>
+</div>
+<h4 class="text-xl font-bold mb-2">Kalkulasi Prediksi</h4>
+<p class="text-blue-200 text-sm">Mesin AI melakukan pemrosesan data secara real-time.</p>
+</div>
+<!-- Step 4 -->
+<div class="text-center group">
+<div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-blue-900 shadow-xl group-hover:scale-110 transition-transform">
+<span class="text-2xl font-bold">4</span>
+</div>
+<h4 class="text-xl font-bold mb-2">Tampilan Dashboard</h4>
+<p class="text-blue-200 text-sm">Lihat hasil analisis dan rekomendasi secara komprehensif.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: How It Works -->
+<!-- BEGIN: Footer -->
+<footer class="bg-black text-slate-300 pt-20 pb-10 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<!-- Brand Column -->
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-white">ZeinPredict</span>
+</div>
+<p class="text-sm leading-relaxed text-slate-400">
+            Membangun masa depan pendidikan berbasis data. Solusi cerdas untuk kesuksesan akademik setiap mahasiswa.
+          </p>
+</div>
+<!-- Links Columns -->
+<div>
+<h5 class="text-white font-bold mb-6">Navigasi</h5>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-blue-500 transition-colors" href="#">Beranda</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">Fitur</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">Program Studi</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">Tentang Kami</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Dukungan</h5>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-blue-500 transition-colors" href="#">Pusat Bantuan</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">Kebijakan Privasi</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="hover:text-blue-500 transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Hubungi Kami</h5>
+<ul class="space-y-4 text-sm">
+<li class="flex items-center gap-3">
+<svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              support@zeinpredict.com
+            </li>
+<li class="flex items-center gap-3">
+<svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              Jakarta, Indonesia
+            </li>
+</ul>
+</div>
+</div>
+<div class="pt-10 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-500">
+          © 2023 ZeinPredict. All rights reserved.
+        </p>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>
